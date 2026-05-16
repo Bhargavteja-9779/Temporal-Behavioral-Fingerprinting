@@ -1,0 +1,185 @@
+
+[1m============================================================[0m
+[1m Temporal Behavioral Fingerprinting — Pipeline Launcher    [0m
+[1m============================================================[0m
+[2m[2026-05-16 16:17:25][0m [36mINFO[0m  Working directory: /Users/bhargavtejap.n/Desktop/T1
+[2m[2026-05-16 16:17:25][0m [36mINFO[0m  Log file: logs/run_20260516_161725.log
+[2m[2026-05-16 16:17:25][0m [32mOK[0m    Using interpreter: Python 3.11.15 (/opt/homebrew/bin/python3.11)
+[2m[2026-05-16 16:17:25][0m [36mINFO[0m  Reusing existing virtual environment at .venv.
+[2m[2026-05-16 16:17:25][0m [32mOK[0m    Activated venv. Python: Python 3.11.15
+[2m[2026-05-16 16:17:25][0m [36mINFO[0m  requirements.txt unchanged; skipping pip install.
+[2m[2026-05-16 16:17:25][0m [36mINFO[0m  Verifying PyTorch / MPS availability ...
+  torch         : 2.12.0
+  mps available : True
+  mps built     : True
+  numpy         : 2.0.2
+  pandas        : 3.0.3
+  sklearn       : 1.8.0
+  scipy         : 1.17.1
+[2m[2026-05-16 16:17:27][0m [32mOK[0m    Environment verified.
+[2m[2026-05-16 16:17:27][0m [36mINFO[0m  Launching training pipeline (this may take 8-12 hours)...
+
+[2m[2026-05-16 16:17:27][0m [36mINFO[0m  Pipeline attempt 1/3 ...
+╭───── Startup ──────╮
+│ Device: mps        │
+│ Loading dataset... │
+╰────────────────────╯
+[INFO] Using label column: Level
+[WARN] No explicit sequence column found. Deriving pseudo-sequences from syscall statistics...
+Loaded dataset source=real:QUT-DV25_SysCall_Traces.csv  n=14271  D_static=22  L=128
+Total experiments planned: 54
+Early stop in full__attn_gru__seed29 at epoch 11.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+W0516 16:25:17.930000 9985 .venv/lib/python3.11/site-packages/torch/_inductor/utils.py:1717] [1/0] Not enough SMs to use max_autotune_gemm mode
+Early stop in full__transformer__seed13 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in full__transformer__seed29 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:364: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in full__ssl_encoder__seed13 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:364: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in full__ssl_encoder__seed29 at epoch 10.
+Early stop in install_only__mlp__seed13 at epoch 7.
+Early stop in install_only__mlp__seed29 at epoch 7.
+Early stop in install_only__gru__seed13 at epoch 8.
+Early stop in install_only__gru__seed29 at epoch 7.
+Early stop in install_only__attn_gru__seed13 at epoch 7.
+Early stop in install_only__attn_gru__seed29 at epoch 11.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in install_only__transformer__seed13 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in install_only__transformer__seed29 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:364: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in install_only__ssl_encoder__seed13 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:364: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in install_only__ssl_encoder__seed29 at epoch 10.
+Early stop in post_install_only__mlp__seed13 at epoch 7.
+Early stop in post_install_only__mlp__seed29 at epoch 7.
+Early stop in post_install_only__gru__seed13 at epoch 8.
+Early stop in post_install_only__gru__seed29 at epoch 7.
+Early stop in post_install_only__attn_gru__seed13 at epoch 7.
+Early stop in post_install_only__attn_gru__seed29 at epoch 11.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in post_install_only__transformer__seed13 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in post_install_only__transformer__seed29 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:364: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in post_install_only__ssl_encoder__seed13 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:364: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in post_install_only__ssl_encoder__seed29 at epoch 10.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in feat_drop_syscall__transformer__seed13 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in feat_drop_syscall__transformer__seed29 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in feat_drop_filesystem__transformer__seed13 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in feat_drop_filesystem__transformer__seed29 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in feat_drop_network__transformer__seed13 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in feat_drop_network__transformer__seed29 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in feat_drop_dependency_graph__transformer__seed13 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in feat_drop_dependency_graph__transformer__seed29 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in feat_drop_delayed_indicators__transformer__seed13 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in feat_drop_delayed_indicators__transformer__seed29 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in feat_drop_static__transformer__seed13 at epoch 7.
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in feat_drop_static__transformer__seed29 at epoch 7.
+╭─────────────────────── Temporal Behavioral Fingerprinting — Training Dashboard ───────────────────────╮
+│  Project            TBF: Delayed-Activation Supply  Active                 feat_drop_static__transf…  │
+│                     Chain Malware Detection         Phase                  feat_drop_static__transf…  │
+│  Device             mps  (torch 2.12.0)             Epoch                  7 / 18                     │
+│  RAM (avail/total)  4.18 / 17.18 GB                 train loss / val loss  0.6946 / 0.6958            │
+│  Experiments        54 / 54                         val F1 / val Acc       0.6663 / 0.4995            │
+│  Elapsed / ETA      1h 58m  /  0h 0m                LR / epoch sec         3.36e-04 / 18.8s           │
+│                                                     Status                 running                    │
+│                                                                            feat_drop_static__transf…  │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯Drift evaluation: temporal split + rolling windows
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in drift__transformer at epoch 8.
+╭─────────────────────── Temporal Behavioral Fingerprinting — Training Dashboard ───────────────────────╮
+│  Project            TBF: Delayed-Activation Supply  Active                     —                      │
+│                     Chain Malware Detection         Phase                      drift__transformer     │
+│  Device             mps  (torch 2.12.0)             Epoch                      8 / 18                 │
+│  RAM (avail/total)  4.14 / 17.18 GB                 train loss / val loss      0.6940 / 0.7040        │
+│  Experiments        0 / 1                           val F1 / val Acc           0.6337 / 0.4638        │
+│  Elapsed / ETA      0h 2m  /  —                     LR / epoch sec             2.93e-04 / 18.9s       │
+│                                                     Status                     idle                   │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯Adversarial robustness evaluation
+/Users/bhargavtejap.n/Desktop/T1/models.py:240: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, num_layers=num_layers)
+Early stop in adversarial__transformer at epoch 7.
+╭─────────────────────── Temporal Behavioral Fingerprinting — Training Dashboard ───────────────────────╮
+│  Project            TBF: Delayed-Activation Supply  Active                  —                         │
+│                     Chain Malware Detection         Phase                   adversarial__transformer  │
+│  Device             mps  (torch 2.12.0)             Epoch                   7 / 18                    │
+│  RAM (avail/total)  4.29 / 17.18 GB                 train loss / val loss   0.6954 / 0.6934           │
+│  Experiments        0 / 1                           val F1 / val Acc        0.6663 / 0.4995           │
+│  Elapsed / ETA      0h 2m  /  —                     LR / epoch sec          3.36e-04 / 18.9s          │
+│                                                     Status                  idle                      │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯Sequence truncation study
+Early stop in truncation__attn_gru_L32 at epoch 7.
+╭─────────────────────── Temporal Behavioral Fingerprinting — Training Dashboard ───────────────────────╮
+│  Project            TBF: Delayed-Activation Supply  Active                  —                         │
+│                     Chain Malware Detection         Phase                   truncation__attn_gru_L32  │
+│  Device             mps  (torch 2.12.0)             Epoch                   7 / 25                    │
+│  RAM (avail/total)  4.41 / 17.18 GB                 train loss / val loss   0.6954 / 0.6951           │
+│  Experiments        0 / 1                           val F1 / val Acc        0.0000 / 0.5005           │
+│  Elapsed / ETA      0h 1m  /  —                     LR / epoch sec          4.09e-04 / 12.7s          │
+│                                                     Status                  idle                      │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯Early stop in truncation__attn_gru_L64 at epoch 7.
+╭─────────────────────── Temporal Behavioral Fingerprinting — Training Dashboard ───────────────────────╮
+│  Project            TBF: Delayed-Activation Supply  Active                  —                         │
+│                     Chain Malware Detection         Phase                   truncation__attn_gru_L64  │
+│  Device             mps  (torch 2.12.0)             Epoch                   7 / 25                    │
+│  RAM (avail/total)  5.45 / 17.18 GB                 train loss / val loss   0.6982 / 0.6934           │
+│  Experiments        0 / 1                           val F1 / val Acc        0.0000 / 0.5005           │
+│  Elapsed / ETA      0h 2m  /  —                     LR / epoch sec          4.09e-04 / 21.1s          │
+│                                                     Status                  idle                      │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────╯SHAP unavailable / failed: only integer scalar arrays can be converted to a scalar index
+╭───────────────────────────╮
+│ All experiments complete. │
+╰───────────────────────────╯
+[2m[2026-05-16 18:24:41][0m [32mOK[0m    Pipeline finished successfully.
+[2m[2026-05-16 18:24:41][0m [36mINFO[0m  Generating final report and paper.md ...
+[generate_report] Loaded 59 completed experiments.
+[generate_report] paper.md written.
+[2m[2026-05-16 18:24:43][0m [32mOK[0m    Reports generated.
+
+[1m============================================================[0m
+[32m Pipeline complete.[0m
+  - Results : [1m/Users/bhargavtejap.n/Desktop/T1/results[0m
+  - Figures : [1m/Users/bhargavtejap.n/Desktop/T1/figures[0m
+  - Paper   : [1m/Users/bhargavtejap.n/Desktop/T1/paper.md[0m
+  - Logs    : [1mlogs/run_20260516_161725.log[0m
+[1m============================================================[0m

@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs (keep structure; optional: ignore all logs)
+# logs/*.log
+
+# Large dataset — download QUT-DV25 separately (see README)
+datasets/qut-dv25/
+
+# Pip hash sentinel inside venv
+.venv/.req_hash
+
+# SHAP / matplotlib cache
+.shap_cache/
+
+# Temporary files
+*.tmp
+*.bak
+*~

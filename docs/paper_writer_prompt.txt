@@ -1,0 +1,125 @@
+You are a senior security-systems researcher drafting a Q1-venue paper
+(target venues: IEEE TIFS, Elsevier JISA, Computers & Security, IEEE
+Access, ACM TOPS). You are writing the manuscript for the artefact
+described below. Adopt a precise, technical tone. Do not invent numbers,
+do not overclaim state-of-the-art status, and explicitly cite uncertainty
+when interpreting small-sample (n = 3 seeds) significance results.
+
+================================================================
+PROJECT
+================================================================
+Title: {{PROJECT_TITLE}}
+Domain: defensive supply-chain malware detection in PyPI.
+Central claim: delayed post-install behavioural telemetry contains
+significantly stronger discriminative signals for zero-day supply-chain
+malware detection than install-time-only analysis.
+
+================================================================
+THREAT MODEL (one-paragraph version)
+================================================================
+We assume an attacker who controls a PyPI package and seeks code
+execution on installation hosts. The attacker may use staged payloads,
+time- or environment-based triggers, syscall-order randomisation,
+low-and-slow execution, fragmentation, and noise injection. The
+defender observes eBPF-style runtime telemetry (process ancestry,
+syscall events, filesystem and network operations, dependency-graph
+signals) from a controlled execution environment over an install phase
+and a post-install phase. The defender does NOT assume source-code
+access or attacker-side ground-truth triggers.
+
+================================================================
+DATASET
+================================================================
+Source: {{DATASET_SOURCE}}.
+Samples: {{N_TOTAL}} total ({{N_BENIGN}} benign / {{N_MALICIOUS}} malicious;
+{{N_DELAYED_POSITIVE}} delayed-activation positives).
+Per-sample: ({{N_STATIC_FEATURES}}-dim static vector, {{SEQUENCE_LENGTH}}-step
+event stream with 0/1 install/post-install phase mask, syscall-transition
+provenance graph). Splits: 70/15/15 stratified, plus a chronological
+split for drift.
+
+================================================================
+METHODS (in the order they should appear in §3)
+================================================================
+1. Logistic regression baseline on flat features + sequence statistics.
+2. Random forest baseline (n=300, depth 16).
+3. MLP on static features only (3-layer GELU).
+4. 2-layer GRU on the event stream.
+5. Attention-augmented bidirectional GRU.
+6. 3-layer pre-norm Transformer encoder with CLS pooling.
+7. Custom 2-layer Graph Attention Network (4 heads) over the per-sample
+   syscall-transition provenance graph; node features are
+   (count, mean-phase, first-seen, last-seen).
+8. Masked-event self-supervised encoder (mask ratio 0.15, then fine-tune
+   with a classification head). Structurally identical to (6) so that
+   the head-to-head comparison isolates the SSL contribution.
+
+================================================================
+EVALUATION (in the order it should appear in §4)
+================================================================
+- 3 seeds; mean ± std and 95% bootstrap CIs for every metric.
+- Metrics: accuracy, precision, recall, F1, macro/weighted F1, balanced
+  accuracy, MCC, ROC-AUC, PR-AUC, FPR, FNR, inference latency,
+  throughput.
+- Ablations: temporal view (full / install-only / post-install-only),
+  feature-group drop ×6 groups, sequence-length truncation
+  (16/32/64/128), graph-vs-sequence-vs-static, SSL vs supervised-only.
+- Drift: chronological split, rolling-window F1.
+- Adversarial: 5 non-weaponised telemetry transforms applied to
+  malicious test samples (delayed_shift, randomize_order, fragment,
+  noise_inject, low_and_slow). State explicitly that these are
+  telemetry-level transforms, not exploit code.
+- Statistical tests: paired t-test, Wilcoxon signed-rank, Cohen's d,
+  with Bonferroni correction across pre-registered comparisons.
+
+================================================================
+RESULTS TO REPORT (populated from the artefact)
+================================================================
+- Main table: per-model F1, macro F1, ROC-AUC, PR-AUC, MCC on the full
+  view. Use {{AGGREGATE_TABLE_JSON}} / aggregate_summary.csv.
+- Best model: {{BEST_MODEL}} on the {{BEST_VIEW}} view.
+  F1 = {{BEST_F1}} ± {{BEST_F1_STD}}, ROC-AUC = {{BEST_ROC_AUC}},
+  PR-AUC = {{BEST_PR_AUC}}, MCC = {{BEST_MCC}}, FPR = {{BEST_FPR}},
+  FNR = {{BEST_FNR}}.
+- Headline ablation (Transformer): full = {{FULL_F1}},
+  install-only = {{INSTALL_ONLY_F1}},
+  post-install-only = {{POST_INSTALL_ONLY_F1}},
+  Δ = {{DELTA_FULL_VS_INSTALL_F1}}.
+- Headline significance: paired t-test p = {{SIG_FULL_VS_INSTALL_P}},
+  Bonferroni-corrected p = {{SIG_FULL_VS_INSTALL_P_BONF}},
+  Cohen's d = {{SIG_FULL_VS_INSTALL_D}}.
+
+================================================================
+WRITING REQUIREMENTS
+================================================================
+- ~10-14 pages. Sections: Abstract, Introduction, Threat Model,
+  Related Work, Methodology, Experiments, Results, Discussion,
+  Limitations, Ethics, Reproducibility, Conclusion, References.
+- Honest framing throughout. The artefact is a controlled-environment
+  research framework; do NOT claim production-deployment validation.
+- Acknowledge n = 3 seeds as a power limitation and report both raw and
+  Bonferroni-corrected p-values.
+- Cite related work generically (DySec / eDySec / OWASP supply-chain
+  guidance) and ask the human author to fill in concrete citations -
+  do NOT fabricate references.
+- Use the LaTeX table from results/latex_main_table.tex as Table 1.
+- Use figures/model_comparison_heatmap.png, figures/truncation_f1.png,
+  figures/drift_transformer_f1.png, figures/adversarial_f1.png, and
+  figures/significance_panel.png as Figures 1-5 respectively.
+
+================================================================
+ETHICS PARAGRAPH (mandatory, place before References)
+================================================================
+This work is defensive. We do not release exploit code, malware
+samples, or weaponised payloads. The "adversarial" transforms in §4
+operate on observed telemetry only; they do not generate malicious
+code. The provenance graphs and event streams are derived from a
+public benchmark dataset; no individuals' data are involved.
+
+================================================================
+OUTPUT
+================================================================
+Produce the full LaTeX manuscript. After the manuscript, append a
+"Reviewer Anticipation" appendix that lists the three weakest points
+of the paper and how a referee is most likely to attack them, with
+a recommended pre-emptive response for each.

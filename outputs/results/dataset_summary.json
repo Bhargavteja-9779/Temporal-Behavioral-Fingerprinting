@@ -1,0 +1,21 @@
+{
+  "source": "real:QUT-DV25_SysCall_Traces.csv",
+  "n_total": 14271,
+  "n_benign": 7144,
+  "n_malicious": 7127,
+  "n_delayed_positive": 0,
+  "n_static": 22,
+  "n_event_features": 6,
+  "n_node_features": 4,
+  "n_syscall_classes": 64,
+  "sequence_length": 128,
+  "install_phase_length": 24,
+  "feature_groups": {
+    "syscall": [],
+    "filesystem": [],
+    "network": [],
+    "dependency_graph": [],
+    "delayed_indicators": [],
+    "static": []
+  }
+}

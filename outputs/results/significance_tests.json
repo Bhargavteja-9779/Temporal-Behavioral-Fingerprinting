@@ -1,0 +1,38 @@
+{
+  "full_vs_install_only_transformer": {
+    "n": 0,
+    "p_t": NaN,
+    "p_wilcoxon": NaN,
+    "effect_d": NaN
+  },
+  "full_vs_post_install_only_transformer": {
+    "n": 0,
+    "p_t": NaN,
+    "p_wilcoxon": NaN,
+    "effect_d": NaN
+  },
+  "transformer_vs_mlp_full": {
+    "n": 0,
+    "p_t": NaN,
+    "p_wilcoxon": NaN,
+    "effect_d": NaN
+  },
+  "gat_vs_mlp_full": {
+    "n": 0,
+    "p_t": NaN,
+    "p_wilcoxon": NaN,
+    "effect_d": NaN
+  },
+  "ssl_vs_transformer_full": {
+    "n": 0,
+    "p_t": NaN,
+    "p_wilcoxon": NaN,
+    "effect_d": NaN
+  },
+  "attn_gru_vs_gru_full": {
+    "n": 0,
+    "p_t": NaN,
+    "p_wilcoxon": NaN,
+    "effect_d": NaN
+  }
+}

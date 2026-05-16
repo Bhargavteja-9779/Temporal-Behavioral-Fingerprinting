@@ -1,0 +1,192 @@
+# =====================================================================
+# Temporal Behavioral Fingerprinting — Master configuration
+# =====================================================================
+# All experiment settings live here. Edit values and rerun; the pipeline
+# will detect completed experiments via the experiment_manager state file
+# and skip them automatically.
+# =====================================================================
+
+project:
+  name: "tbf-supply-chain"
+  title: "Temporal Behavioral Fingerprinting for Delayed-Activation Supply Chain Malware Detection in PyPI"
+  description: >
+    Defensive research framework for detecting delayed-activation malware in
+    PyPI packages using temporal behavioral fingerprints from runtime telemetry.
+  output_root: "."          # all artifacts live under this directory
+  data_dir: "datasets"
+  checkpoint_dir: "checkpoints"
+  results_dir: "outputs/results"
+  figures_dir: "outputs/figures"
+  logs_dir: "logs"
+
+# ---------------------------------------------------------------------
+# Reproducibility
+# ---------------------------------------------------------------------
+seeds: [13, 29]
+
+# ---------------------------------------------------------------------
+# Device / hardware
+# ---------------------------------------------------------------------
+device:
+  prefer: "mps"              # "mps" | "cpu"
+  adaptive_batch: true
+  min_batch_size: 8
+  num_workers: 0
+  pin_memory: false
+
+# ---------------------------------------------------------------------
+# Dataset
+# ---------------------------------------------------------------------
+dataset:
+  name: "QUT-DV25"
+
+  search_paths:
+    - "datasets/qut-dv25/QUT-DV25_Datasets/QUT-DV25_Processed_Datasets"
+
+  filename_patterns:
+    - "*SysCall_Traces*.csv"
+    - "*Install_Traces*.csv"
+    - "*TCP_Traces*.csv"
+    - "*Pattern_Traces*.csv"
+    - "*Opensnoop_Traces*.csv"
+    - "*Filetop_Traces*.csv"
+
+  allow_synthetic_fallback: false
+
+  class_weighting: "balanced"
+
+  splits:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+
+    temporal:
+      enabled: true
+      train_quantile: 0.70
+      val_quantile: 0.85
+
+  max_sequence_length: 128
+  pad_value: 0
+# ---------------------------------------------------------------------
+# Models — each can be toggled on/off.
+# ---------------------------------------------------------------------
+models:
+  logreg:
+    enabled: true
+
+  random_forest:
+    enabled: true
+    n_estimators: 300
+    max_depth: 16
+
+  mlp:
+    enabled: true
+    hidden: [128, 64]
+    dropout: 0.15
+    epochs: 18
+
+  gru:
+    enabled: true
+    hidden: 128
+    num_layers: 2
+    dropout: 0.2
+    epochs: 25
+
+  attn_gru:
+    enabled: true
+    hidden: 128
+    num_layers: 2
+    dropout: 0.2
+    epochs: 25
+
+  transformer:
+    enabled: true
+    d_model: 96
+    nhead: 4
+    num_layers: 2
+    dropout: 0.15
+    epochs: 18
+
+  gat:
+    enabled: false
+    hidden: 64
+    heads: 4
+    num_layers: 2
+    dropout: 0.2
+    epochs: 25
+
+  ssl_encoder:
+    enabled: true
+    d_model: 128
+    nhead: 4
+    num_layers: 3
+    pretrain_epochs: 8
+    finetune_epochs: 10
+    mask_ratio: 0.15
+    dropout: 0.2
+
+# ---------------------------------------------------------------------
+# Training defaults
+# ---------------------------------------------------------------------
+train:
+  batch_size: 64
+  lr: 0.0005
+  weight_decay: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  warmup_epochs: 2
+  early_stop_patience: 6
+  grad_clip: 0.5
+  log_every: 50
+  per_experiment_minutes_budget: 12
+  amp: false
+
+# ---------------------------------------------------------------------
+# Ablations & experiments
+# ---------------------------------------------------------------------
+ablations:
+  install_only: true
+  post_install_only: true
+  full_temporal: true
+
+  sequence_truncation:
+    - 32
+    - 64
+
+  feature_groups:
+    - "syscall"
+    - "filesystem"
+    - "network"
+    - "dependency_graph"
+    - "delayed_indicators"
+    - "static"
+
+  drift_evaluation: true
+  adversarial_evaluation: true
+
+# ---------------------------------------------------------------------
+# Reporting / statistics
+# ---------------------------------------------------------------------
+stats:
+  bootstrap_iters: 1000
+  confidence: 0.95
+  paired_tests: true
+  wilcoxon: true
+  bonferroni_correct: true
+
+# ---------------------------------------------------------------------
+# Visualization
+# ---------------------------------------------------------------------
+viz:
+  dpi: 200
+  fmt: "png"
+  make_gif: true
+  font_size: 11
+
+# ---------------------------------------------------------------------
+# Report generation
+# ---------------------------------------------------------------------
+report:
+  paper_md_template: "paper.md"
+  fill_placeholders: true
+  generate_latex_tables: true

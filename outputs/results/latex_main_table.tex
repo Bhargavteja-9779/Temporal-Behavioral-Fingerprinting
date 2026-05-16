@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Per-model test-set performance on the full temporal view (mean $\pm$ std across 3 seeds).}
+\label{tab:main_results}
+\begin{tabular}{lcccccc}
+\toprule
+Model & accuracy & f1 & macro\_f1 & roc\_auc & pr\_auc & mcc \\
+\midrule
+attn\_gru & 0.499 $\pm$ 0.000 & 0.666 $\pm$ 0.000 & 0.333 $\pm$ 0.000 & 0.500 $\pm$ 0.000 & 0.499 $\pm$ 0.000 & 0.000 $\pm$ 0.000 \\
+gru & 0.499 $\pm$ 0.000 & 0.666 $\pm$ 0.000 & 0.333 $\pm$ 0.000 & 0.500 $\pm$ 0.000 & 0.499 $\pm$ 0.000 & 0.000 $\pm$ 0.000 \\
+logreg & 0.818 $\pm$ 0.010 & 0.819 $\pm$ 0.009 & 0.818 $\pm$ 0.010 & 0.868 $\pm$ 0.010 & 0.856 $\pm$ 0.008 & 0.637 $\pm$ 0.019 \\
+mlp & 0.542 $\pm$ 0.061 & 0.680 $\pm$ 0.020 & 0.429 $\pm$ 0.136 & 0.554 $\pm$ 0.077 & 0.537 $\pm$ 0.053 & 0.122 $\pm$ 0.172 \\
+random\_forest & 0.982 $\pm$ 0.003 & 0.982 $\pm$ 0.003 & 0.982 $\pm$ 0.003 & 0.998 $\pm$ 0.001 & 0.998 $\pm$ 0.001 & 0.965 $\pm$ 0.006 \\
+ssl\_encoder & 0.499 $\pm$ 0.000 & 0.666 $\pm$ 0.000 & 0.333 $\pm$ 0.000 & 0.500 $\pm$ 0.000 & 0.499 $\pm$ 0.000 & 0.000 $\pm$ 0.000 \\
+transformer & 0.499 $\pm$ 0.000 & 0.666 $\pm$ 0.000 & 0.333 $\pm$ 0.000 & 0.500 $\pm$ 0.000 & 0.499 $\pm$ 0.000 & 0.000 $\pm$ 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
